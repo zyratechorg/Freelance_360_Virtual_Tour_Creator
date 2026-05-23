@@ -1465,6 +1465,13 @@ body.light-mode .section .container .text-center p {
     height: 45px;
 }
 
+.position-fixed .theme-toggle:hover,
+.position-fixed .rtl-toggle:hover {
+    background: var(--nebula-purple) !important;
+    border-color: var(--nebula-purple) !important;
+    color: white !important;
+}
+
 .form-check-input {
     background-color: rgba(255, 255, 255, 0.1);
     border-color: var(--glass-border);
