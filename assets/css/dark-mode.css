@@ -130,12 +130,22 @@ body.light-mode .footer .form-control::placeholder {
 }
 
 body.light-mode .impact-overlay {
-    background: linear-gradient(to right, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.3)) !important;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7)) !important;
 }
 
 body.light-mode .impact-bg-img img {
-    opacity: 0.4 !important;
-    filter: brightness(1.1) !important;
+    opacity: 0.3 !important;
+    filter: brightness(1.2) !important;
+}
+
+body.light-mode .impact-overlay .h1 {
+    color: #000000 !important;
+    font-weight: 700 !important;
+}
+
+body.light-mode .impact-overlay p {
+    color: #1a1325 !important;
+    font-weight: 600 !important;
 }
 
 body.light-mode .auth-simple h3,

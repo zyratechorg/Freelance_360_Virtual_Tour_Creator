@@ -412,6 +412,13 @@ body.light-mode .section .container .text-center p {
     justify-content: center;
     cursor: pointer;
     color: var(--text-primary);
+    transition: var(--transition-fast, all 0.3s ease);
+}
+
+.theme-toggle:hover, .rtl-toggle:hover {
+    background: var(--nebula-purple);
+    color: white;
+    border-color: var(--nebula-purple);
 }
 
 .btn-nebula {
@@ -1638,6 +1645,10 @@ body.light-mode .section .container .text-center p {
     border-radius: 12px;
     padding: 15px 20px;
     color: var(--text-primary);
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
 }
 
 .form-control:focus {
