@@ -14,7 +14,7 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
@@ -148,10 +148,12 @@
             <div class="row g-0 align-items-center">
                 <div class="col-lg-6 p-5">
                     <div class="p-lg-5 view-reveal text-lg-start text-center">
-                        <span class="hero-badge mb-4">Core Technology</span>
-                        <h2 class="display-4 mb-4">The Precision <span>Engine</span></h2>
-                        <p class="lead opacity-75 mb-5">Our proprietary capture stack combines 8K RAW optics with millimeter-accurate Lidar data to create digital twins that aren't just images—they're mathematical realities.</p>
-                        <div class="d-flex flex-column gap-4">
+                        <div class="section-title text-lg-start mb-0">
+                            <span class="hero-badge mb-4">Core Technology</span>
+                            <h2>The Precision Engine</h2>
+                            <p>My advanced capture stack combines 8K RAW optics with millimeter-accurate Lidar data to create digital twins that aren't just images—they're mathematical realities.</p>
+                        </div>
+                        <div class="d-flex flex-column gap-4 mt-5">
                             <div class="d-flex flex-column align-items-center flex-lg-row align-items-lg-start gap-3">
                                 <i class="bi bi-cpu text-grad-purple h3"></i>
                                 <div>
@@ -176,38 +178,47 @@
         </div>
     </section>
 
-    <!-- Section 2: Industry Verticals -->
+    <!-- Section 2: Industries Served -->
     <section class="section">
         <div class="container">
-            <div class="text-center mb-5 view-reveal">
+            <div class="section-title view-reveal">
                 <span class="hero-badge">Expertise</span>
-                <h2 class="display-5">Industry <span>Verticals</span></h2>
+                <h2>Industries Served</h2>
             </div>
             <div class="row g-4">
-                <div class="col-lg-4">
+                <div class="col-lg-3 col-md-6">
                     <div class="industry-pillar view-reveal" style="transition-delay: 0.1s;">
                         <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800" class="pillar-img w-100" alt="Real Estate">
-                        <div class="p-5">
+                        <div class="p-4">
                             <h4>Luxury Real Estate</h4>
-                            <p class="opacity-75">High-impact walkthroughs for the world's most exclusive properties.</p>
+                            <p class="small opacity-75">High-impact walkthroughs for exclusive properties.</p>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4">
+                <div class="col-lg-3 col-md-6">
                     <div class="industry-pillar view-reveal" style="transition-delay: 0.2s;">
-                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=800" class="pillar-img w-100" alt="Travel">
-                        <div class="p-5">
-                            <h4>Hospitality & Travel</h4>
-                            <p class="opacity-75">Immersive hotel tours that turn visitors into guaranteed bookings.</p>
+                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=800" class="pillar-img w-100" alt="Hospitality">
+                        <div class="p-4">
+                            <h4>Hospitality & Venues</h4>
+                            <p class="small opacity-75">Immersive hotel, restaurant, and event venue tours.</p>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4">
+                <div class="col-lg-3 col-md-6">
                     <div class="industry-pillar view-reveal" style="transition-delay: 0.3s;">
-                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=800" class="pillar-img w-100" alt="Retail">
-                        <div class="p-5">
-                            <h4>Digital Retail</h4>
-                            <p class="opacity-75">Interactive spatial stores where every product is clickable.</p>
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=800" class="pillar-img w-100" alt="Retail & Showrooms">
+                        <div class="p-4">
+                            <h4>Retail & Showrooms</h4>
+                            <p class="small opacity-75">Interactive spatial stores where every product is clickable.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="industry-pillar view-reveal" style="transition-delay: 0.4s;">
+                        <img src="assets/images/museum_gallery.png" class="pillar-img w-100" alt="Museums">
+                        <div class="p-4">
+                            <h4>Museums & Galleries</h4>
+                            <p class="small opacity-75">Preserve and showcase cultural exhibits virtually.</p>
                         </div>
                     </div>
                 </div>
@@ -215,28 +226,54 @@
         </div>
     </section>
 
-    <!-- Section 3: Global Deployment -->
-    <section class="section position-relative overflow-hidden">
-        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=80&w=1920" class="bg-cityscape" alt="Global Cityscape">
-        <div class="container py-lg-5">
-            <div class="deployment-card text-center view-reveal">
-                <h2 class="display-4 mb-4">Global <span>Deployment</span></h2>
-                <p class="lead opacity-75 mb-5">From New York penthouses to remote island resorts, our spatial architects are ready for rapid global deployment within 48 hours.</p>
-                <div class="row g-4">
-                    <div class="col-md-4">
-                        <h2 class="text-grad-purple mb-0">48h</h2>
-                        <p class="small opacity-50 uppercase tracking-widest">Rapid Launch</p>
-                    </div>
-                    <div class="col-md-4">
-                        <h2 class="text-grad-aqua mb-0">24/7</h2>
-                        <p class="small opacity-50 uppercase tracking-widest">Cloud Uptime</p>
-                    </div>
-                    <div class="col-md-4">
-                        <h2 class="text-grad-purple mb-0">15+</h2>
-                        <p class="small opacity-50 uppercase tracking-widest">Countries</p>
+    <!-- Section 3: How The Tour is Created -->
+    <section class="section pt-0">
+        <div class="container">
+            <div class="section-title view-reveal">
+                <h2>How It's Created</h2>
+                <p>From the physical space to the final digital delivery.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 view-reveal">
+                    <div class="spatial-card h-100 p-4 border-top-glow">
+                        <i class="bi bi-camera display-6 text-grad-purple mb-3 d-inline-block"></i>
+                        <h4>1. On-Site Capture</h4>
+                        <p class="opacity-75 small">I physically visit your property using state-of-the-art 360° LiDAR cameras to capture ultra high-resolution 8K RAW panoramas.</p>
                     </div>
                 </div>
-                <button class="btn-premium mt-5">Schedule Global Session</button>
+                <div class="col-lg-4 view-reveal" style="transition-delay: 0.1s;">
+                    <div class="spatial-card h-100 p-4 border-top-glow">
+                        <i class="bi bi-magic display-6 text-grad-aqua mb-3 d-inline-block"></i>
+                        <h4>2. AI Stitching & Edit</h4>
+                        <p class="opacity-75 small">Using my advanced software, I stitch the captures into a seamless 3D dollhouse, color-correcting every room for perfect lighting.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 view-reveal" style="transition-delay: 0.2s;">
+                    <div class="spatial-card h-100 p-4 border-top-glow">
+                        <i class="bi bi-cloud-arrow-up display-6 text-grad-purple mb-3 d-inline-block"></i>
+                        <h4>3. Final Delivery</h4>
+                        <p class="opacity-75 small">The final tour is hosted on secure servers and delivered as an easy-to-embed link, complete with interactive tags and floor plans.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: VR Experience -->
+    <section class="section position-relative overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1592478411213-6153e4ebc07d?auto=format&fit=crop&q=80&w=1920" class="bg-cityscape" alt="VR Headset Experience" style="opacity: 0.3;">
+        <div class="container py-lg-5">
+            <div class="deployment-card text-center view-reveal" style="max-width: 800px; margin: 0 auto; background: var(--glass-bg); backdrop-filter: blur(20px); border-radius: 40px; border: 1px solid var(--glass-border); padding: 60px;">
+                <div class="section-title mb-0">
+                    <span class="hero-badge mb-3">Immersive Tech</span>
+                    <h2>True VR Experience</h2>
+                    <p>Every single tour I create is fully optimized for Virtual Reality. Your clients can step directly inside your property using Meta Quest, Apple Vision Pro, or any standard WebVR headset for a truly mind-blowing walkthrough.</p>
+                </div>
+                <div class="d-flex justify-content-center gap-4 mt-5">
+                    <div class="text-center"><i class="bi bi-headset display-4 text-grad-purple"></i><div class="small mt-2">VR Headset Ready</div></div>
+                    <div class="text-center"><i class="bi bi-phone display-4 text-grad-aqua"></i><div class="small mt-2">Mobile Gyroscope</div></div>
+                    <div class="text-center"><i class="bi bi-laptop display-4 text-grad-purple"></i><div class="small mt-2">Desktop Browser</div></div>
+                </div>
             </div>
         </div>
     </section>
@@ -260,8 +297,8 @@
                 <div class="footer-links">
                     <h5 class="footer-title">Quick Links</h5>
                     <ul>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="about.html">About Me</a></li>
+                        <li><a href="services.html">My Services</a></li>
                         <li><a href="portfolio.html">Portfolio</a></li>
                         <li><a href="pricing.html">Pricing</a></li>
                         <li><a href="contact.html">Contact</a></li>
@@ -289,7 +326,7 @@
                 </div>
             </div>
             <div class="border-top border-secondary pt-4 text-center">
-                <p class="small text-muted m-0">© 2026 Spatial.360 Immersive Studio. All Rights Reserved.</p>
+                <p>© 2026 Spatial.360 Immersive Specialist. All Rights Reserved.</p>
             </div>
         </div>
     </footer>

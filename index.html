@@ -14,7 +14,7 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
@@ -104,24 +104,239 @@
                     </div>
                 </div>
                 <div class="col-lg-5">
-                    <div class="hero-image-container view-reveal visible">
-                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=800" alt="Spatial Preview" class="img-fluid rounded-5 shadow-lg border-glow">
-                        <!-- Floating Spatial Overlays move inside here for better context -->
-                        <div class="hero-visual-inner">
-                            <div class="hotspot" style="top: 20%; left: 30%;">
-                                <div class="hotspot-info">
-                                    <strong>Panoramic Master Suite</strong>
-                                    <p>8K Resolution HDR Capture</p>
+                    <div class="immersive-preview-wrapper position-relative rounded-5 overflow-hidden shadow-lg border-glow view-reveal visible">
+                        <!-- The panning background -->
+                        <img class="immersive-pan-video" src="assets/images/panoramic-hero.png" alt="Immersive AI Generated Preview">
+                        
+                        <!-- Dark/Glass overlay for contrast -->
+                        <div class="immersive-overlay"></div>
+
+                        <!-- UI Elements -->
+                        <div class="immersive-ui position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-between p-4 z-3 user-select-none">
+                            
+                            <div class="d-flex justify-content-between align-items-start">
+                                <span class="badge bg-dark bg-opacity-75 rounded-pill shadow px-3 py-2 text-white border border-light border-opacity-25 d-flex align-items-center" style="backdrop-filter: blur(5px);">
+                                    <i class="bi bi-circle-fill text-danger pulse-dot me-2" style="font-size: 0.6rem;"></i> Live Preview
+                                </span>
+                                <div class="mini-compass d-flex justify-content-center align-items-center rounded-circle bg-dark bg-opacity-50 border border-light border-opacity-25 shadow" style="width: 40px; height: 40px; backdrop-filter: blur(5px);">
+                                    <i class="bi bi-compass text-white fs-5 compass-icon"></i>
                                 </div>
                             </div>
-                            <div class="hotspot hotspot-magenta" style="top: 50%; left: 60%;">
-                                <div class="hotspot-info">
-                                    <strong>Smart Kitchen Tour</strong>
-                                    <p>Interactive Hotspot Integration</p>
+
+                            <div class="d-flex justify-content-center align-items-center flex-grow-1 position-relative">
+                                <!-- Animated Orbit Rings -->
+                                <div class="orbit-ring ring-1 position-absolute top-50 start-50 translate-middle rounded-circle border border-1 border-white border-opacity-25"></div>
+                                <div class="orbit-ring ring-2 position-absolute top-50 start-50 translate-middle rounded-circle border border-1 border-white border-opacity-10"></div>
+                                
+                                <button class="btn-enter-360 d-flex flex-column justify-content-center align-items-center bg-white bg-opacity-10 rounded-circle text-white border border-white border-opacity-25 shadow-lg position-relative z-3 text-decoration-none" style="width: 140px; height: 140px; backdrop-filter: blur(10px); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+                                    <i class="bi bi-badge-vr fs-1 mb-1 text-primary drop-shadow-glow"></i>
+                                    <span class="fw-medium text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Enter Tour</span>
+                                </button>
+                            </div>
+
+                            <div class="d-flex justify-content-center">
+                                <div class="drag-indicator text-white text-opacity-75 small fw-medium d-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-dark bg-opacity-25 border border-white border-opacity-10" style="text-shadow: 0 2px 4px rgba(0,0,0,0.5); backdrop-filter: blur(5px);">
+                                    <i class="bi bi-arrows-move"></i> Drag to Explore
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Floating hotspots for depth -->
+                        <div class="hotspot pulse-hotspot z-3" style="top: 25%; left: 20%;"></div>
+                        <div class="hotspot hotspot-magenta z-3" style="top: 70%; left: 80%;"></div>
                     </div>
+
+                    <style>
+                        .immersive-preview-wrapper {
+                            height: 600px;
+                            width: 100%;
+                            cursor: grab;
+                            perspective: 1000px;
+                            transform-style: preserve-3d;
+                        }
+                        .immersive-preview-wrapper:active {
+                            cursor: grabbing;
+                        }
+                        .immersive-pan-video {
+                            position: absolute;
+                            top: -20%;
+                            left: -20%;
+                            width: 140%;
+                            height: 140%;
+                            max-width: none !important;
+                            max-height: none !important;
+                            object-fit: cover;
+                            z-index: 1;
+                            transition: filter 1s ease;
+                            will-change: transform, filter;
+                            pointer-events: none;
+                        }
+                        .immersive-overlay {
+                            position: absolute;
+                            top: 0; left: 0; right: 0; bottom: 0;
+                            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.5) 100%);
+                            z-index: 2;
+                            pointer-events: none;
+                        }
+                        .pulse-dot {
+                            animation: pulse-danger 1.5s infinite;
+                        }
+                        @keyframes pulse-danger {
+                            0% { opacity: 1; transform: scale(1); }
+                            50% { opacity: 0.5; transform: scale(1.2); }
+                            100% { opacity: 1; transform: scale(1); }
+                        }
+                        .compass-icon {
+                            display: block;
+                        }
+                        .orbit-ring {
+                            pointer-events: none;
+                        }
+                        .ring-1 {
+                            width: 220px; height: 220px;
+                            animation: pulse-ring 4s infinite linear;
+                        }
+                        .ring-2 {
+                            width: 300px; height: 300px;
+                            animation: pulse-ring 4s infinite linear 2s;
+                        }
+                        @keyframes pulse-ring {
+                            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+                            50% { opacity: 1; }
+                            100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+                        }
+                        .btn-enter-360:hover {
+                            transform: scale(1.05) translateZ(30px);
+                            background-color: rgba(255,255,255,0.2) !important;
+                            box-shadow: 0 0 40px rgba(111, 66, 193, 0.6);
+                        }
+                        .drop-shadow-glow {
+                            filter: drop-shadow(0 0 10px rgba(111,66,193,0.8));
+                        }
+                        .immersive-zoom-active .immersive-pan-video {
+                            animation: cinematic-zoom 1.5s forwards cubic-bezier(0.7, 0, 0.3, 1);
+                        }
+                        .immersive-zoom-active .immersive-ui {
+                            transition: opacity 0.5s ease;
+                            opacity: 0;
+                        }
+                        @keyframes cinematic-zoom {
+                            0% { transform: scale(1); filter: blur(0); }
+                            100% { transform: scale(3) translateZ(100px); filter: blur(10px); }
+                        }
+                        @media (max-width: 991px) {
+                            .immersive-preview-wrapper {
+                                height: 450px;
+                                margin-top: 2rem;
+                            }
+                        }
+                    </style>
+
+                    <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const wrapper = document.querySelector('.immersive-preview-wrapper');
+                        const video = document.querySelector('.immersive-pan-video');
+                        const btnEnter = document.querySelector('.btn-enter-360');
+                        const compassIcon = document.querySelector('.compass-icon');
+                        
+                        if(!wrapper || !video) return;
+
+                        let isDragging = false;
+                        let startX = 0, startY = 0;
+                        let currentX = 0, currentY = 0;
+                        let targetX = 0, targetY = 0;
+                        let autoPanTime = 0;
+                        let isAutoPanning = true;
+
+                        function animate() {
+                            if(isAutoPanning) {
+                                autoPanTime += 0.005;
+                                targetX = Math.sin(autoPanTime) * 40; 
+                                targetY = Math.cos(autoPanTime * 0.7) * 20;
+                            }
+
+                            currentX += (targetX - currentX) * 0.08;
+                            currentY += (targetY - currentY) * 0.08;
+
+                            video.style.transform = `translate(${currentX}px, ${currentY}px)`;
+                            
+                            if(compassIcon) {
+                                compassIcon.style.transform = `rotate(${currentX * 0.5}deg)`;
+                            }
+
+                            requestAnimationFrame(animate);
+                        }
+                        animate();
+
+                        wrapper.addEventListener('mousedown', (e) => {
+                            isDragging = true;
+                            isAutoPanning = false;
+                            startX = e.clientX - targetX;
+                            startY = e.clientY - targetY;
+                            wrapper.style.cursor = 'grabbing';
+                        });
+
+                        window.addEventListener('mouseup', () => {
+                            isDragging = false;
+                            wrapper.style.cursor = 'grab';
+                            setTimeout(() => { if(!isDragging) isAutoPanning = true; }, 2000);
+                        });
+
+                        window.addEventListener('mousemove', (e) => {
+                            if(!isDragging) {
+                                if (isAutoPanning) {
+                                    const rect = wrapper.getBoundingClientRect();
+                                    const mouseX = e.clientX - rect.left - rect.width/2;
+                                    const mouseY = e.clientY - rect.top - rect.height/2;
+                                    targetX = -mouseX * 0.05;
+                                    targetY = -mouseY * 0.05;
+                                }
+                                return;
+                            }
+                            e.preventDefault();
+                            targetX = e.clientX - startX;
+                            targetY = e.clientY - startY;
+
+                            const maxMoveX = wrapper.clientWidth * 0.18;
+                            const maxMoveY = wrapper.clientHeight * 0.18;
+                            targetX = Math.max(Math.min(targetX, maxMoveX), -maxMoveX);
+                            targetY = Math.max(Math.min(targetY, maxMoveY), -maxMoveY);
+                        });
+
+                        wrapper.addEventListener('touchstart', (e) => {
+                            isDragging = true;
+                            isAutoPanning = false;
+                            startX = e.touches[0].clientX - targetX;
+                            startY = e.touches[0].clientY - targetY;
+                        }, {passive: true});
+
+                        wrapper.addEventListener('touchend', () => {
+                            isDragging = false;
+                            setTimeout(() => { if(!isDragging) isAutoPanning = true; }, 2000);
+                        });
+
+                        wrapper.addEventListener('touchmove', (e) => {
+                            if(!isDragging) return;
+                            targetX = e.touches[0].clientX - startX;
+                            targetY = e.touches[0].clientY - startY;
+                            
+                            const maxMoveX = wrapper.clientWidth * 0.18;
+                            const maxMoveY = wrapper.clientHeight * 0.18;
+                            targetX = Math.max(Math.min(targetX, maxMoveX), -maxMoveX);
+                            targetY = Math.max(Math.min(targetY, maxMoveY), -maxMoveY);
+                        }, {passive: true});
+
+                        if(btnEnter) {
+                            btnEnter.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                wrapper.classList.add('immersive-zoom-active');
+                                setTimeout(() => {
+                                    window.location.href = 'portfolio.html';
+                                }, 1200);
+                            });
+                        }
+                    });
+                    </script>
                 </div>
             </div>
         </div>
@@ -133,7 +348,7 @@
         <div class="container">
             <div class="section-title view-reveal">
                 <h2>The Immersive Workflow</h2>
-                <p>From spatial capture to digital deployment, we handle every pixel with architectural precision.</p>
+                <p>From spatial capture to digital deployment, I handle every pixel with architectural precision.</p>
             </div>
             <div class="workflow-grid">
                 <div class="workflow-card view-reveal">
@@ -163,22 +378,24 @@
                 <div class="workflow-card view-reveal" style="transition-delay: 0.3s;">
                     <span class="workflow-num">04</span>
                     <div class="workflow-img">
-                        <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&q=80&w=600" alt="Global Launch">
+                        <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&q=80&w=600" alt="Instant Launch">
                     </div>
-                    <h3>Global Launch</h3>
+                    <h3>Instant Launch</h3>
                     <p>Cloud-hosted tours compatible with all devices, VR headsets, and web browsers.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Section 2: Matterport Showcase -->
+    <!-- Section 2: Interactive Example Tours -->
     <section class="section showcase-section">
         <div class="container">
-            <div class="row align-items-center mb-5 text-lg-start text-center">
+            <div class="row align-items-center mb-5">
                 <div class="col-lg-6 view-reveal">
-                    <h2>Matterport Immersive Showcases</h2>
-                    <p class="mt-3">The gold standard in 3D property tours. We deliver cinematic walkthroughs that feel like being there in person.</p>
+                    <div class="section-title text-lg-start mb-0">
+                        <h2>Interactive Example Tours</h2>
+                        <p>Step inside my recent spatial captures. Click to preview these interactive 360° walkthroughs in real-time.</p>
+                    </div>
                 </div>
                 <div class="col-lg-6 text-lg-end text-center mt-4 mt-lg-0 view-reveal">
                     <a href="portfolio.html" class="btn-outline d-inline-block">View Full Gallery</a>
@@ -186,28 +403,37 @@
             </div>
             <div class="row g-4">
                 <div class="col-lg-8 view-reveal">
-                    <div class="showcase-card">
+                    <div class="showcase-card position-relative">
                         <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&q=80&w=1200" class="showcase-img" alt="Luxury Hotel Showcase">
+                        <div class="position-absolute top-50 start-50 translate-middle z-3">
+                            <button class="btn btn-light rounded-circle shadow-lg d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;"><i class="bi bi-play-fill fs-1 text-primary ms-1"></i></button>
+                        </div>
                         <div class="showcase-content">
-                            <span class="showcase-tag">Hospitality</span>
+                            <span class="showcase-tag">Hospitality Demo</span>
                             <h3>The Grand Azure Resort & Spa</h3>
-                            <p>Full 3D digital twin with integrated floor plans.</p>
+                            <p>Full 3D digital twin • Try the floorplan view</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-4">
                     <div class="row g-4">
                         <div class="col-12 view-reveal">
-                            <div class="showcase-card" style="height: 238px;">
+                            <div class="showcase-card position-relative" style="height: 238px;">
                                 <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600" class="showcase-img" alt="Real Estate">
+                                <div class="position-absolute top-50 start-50 translate-middle z-3">
+                                    <button class="btn btn-light rounded-circle shadow d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;"><i class="bi bi-play-fill fs-3 text-primary ms-1"></i></button>
+                                </div>
                                 <div class="showcase-content">
-                                    <h3>Skyline Lofts</h3>
+                                    <h3>Skyline Lofts VR</h3>
                                 </div>
                             </div>
                         </div>
                         <div class="col-12 view-reveal">
-                            <div class="showcase-card" style="height: 238px;">
+                            <div class="showcase-card position-relative" style="height: 238px;">
                                 <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=600" class="showcase-img" alt="Architecture">
+                                <div class="position-absolute top-50 start-50 translate-middle z-3">
+                                    <button class="btn btn-light rounded-circle shadow d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;"><i class="bi bi-play-fill fs-3 text-primary ms-1"></i></button>
+                                </div>
                                 <div class="showcase-content">
                                     <h3>Neo-Modern Villa</h3>
                                 </div>
@@ -228,9 +454,11 @@
                     <div class="hotspot hotspot-blue" style="top: 40%; left: 30%;"></div>
                     <div class="hotspot" style="top: 60%; left: 50%;"></div>
                 </div>
-                <div class="floor-plan-info text-lg-start text-center">
-                    <h2>Interactive Floor Plan Systems</h2>
-                    <p class="mt-3">Navigate complex layouts with ease. Our integrated floor plans provide spatial context and instant teleportation between rooms.</p>
+                <div class="floor-plan-info">
+                    <div class="section-title text-lg-start mb-0">
+                        <h2>Interactive Floor Plan Systems</h2>
+                        <p>Navigate complex layouts with ease. My integrated floor plans provide spatial context and instant teleportation between rooms.</p>
+                    </div>
                     <div class="text-center text-lg-start">
                         <div class="feature-list text-start d-inline-block">
                             <div class="feature-item">
@@ -299,11 +527,13 @@
         <div class="container">
             <div class="row align-items-center text-lg-start text-center">
                 <div class="col-lg-5 view-reveal mb-5 mb-lg-0">
-                    <h2>Luxury Client Experiences</h2>
-                    <p class="mt-3">Trusted by leading developers and hospitality groups to showcase their most prestigious locations.</p>
+                    <div class="section-title text-lg-start mb-0">
+                        <h2>Luxury Client Experiences</h2>
+                        <p>Trusted by leading developers and hospitality groups to showcase their most prestigious locations.</p>
+                    </div>
                     <div class="mt-5">
                         <div class="h1 mb-0 text-grad-purple">98%</div>
-                        <p class="text-muted">Client Satisfaction Rate</p>
+                        <p>Client Satisfaction Rate</p>
                     </div>
                 </div>
                 <div class="col-lg-7 view-reveal">
@@ -349,8 +579,8 @@
                 <div class="footer-links">
                     <h5 class="footer-title">Quick Links</h5>
                     <ul>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="about.html">About Me</a></li>
+                        <li><a href="services.html">My Services</a></li>
                         <li><a href="portfolio.html">Portfolio</a></li>
                         <li><a href="pricing.html">Pricing</a></li>
                         <li><a href="contact.html">Contact</a></li>
@@ -378,7 +608,7 @@
                 </div>
             </div>
             <div class="footer-bottom border-top border-secondary pt-4 text-center">
-                <p class="small text-muted m-0">© 2026 Spatial.360 Immersive Studio. All Rights Reserved.</p>
+                <p class="small text-muted m-0">© 2026 Spatial.360 Immersive Specialist. All Rights Reserved.</p>
             </div>
         </div>
     </footer>

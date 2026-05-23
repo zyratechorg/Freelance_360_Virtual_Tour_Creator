@@ -194,7 +194,7 @@ forms.forEach(form => {
     form.addEventListener('submit', (e) => {
         e.preventDefault();
         // Mock submission
-        alert('Request received! Our spatial architects will contact you shortly.');
+        alert('Request received! I will contact you shortly.');
         form.reset();
     });
 });
